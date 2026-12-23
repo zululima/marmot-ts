@@ -4,9 +4,7 @@ import { defaultCryptoProvider, type CryptoProvider } from "ts-mls";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MarmotClient } from "../marmot-client.js";
-import type { SerializedClientState } from "../../core/client-state.js";
-import type { StoredKeyPackage } from "../key-package-manager.js";
-import { InMemoryKeyValueStore } from "../../extra/in-memory-key-value-store.js";
+import { memoryDatabase } from "../../__tests__/helpers/database.js";
 import { MockNetwork } from "../../__tests__/helpers/mock-network.js";
 
 describe("key package creation with an injected crypto provider", () => {
@@ -29,8 +27,7 @@ describe("key package creation with an injected crypto provider", () => {
 
     const network = new MockNetwork();
     const client = new MarmotClient({
-      groupStateStore: new InMemoryKeyValueStore<SerializedClientState>(),
-      keyPackageStore: new InMemoryKeyValueStore<StoredKeyPackage>(),
+      database: memoryDatabase(),
       signer: PrivateKeyAccount.generateNew().signer,
       network,
       clientId: "ab".repeat(32),

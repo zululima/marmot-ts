@@ -20,6 +20,8 @@ export default defineConfig({
         items: [
           { text: "Getting Started", link: "/getting-started" },
           { text: "Concepts", link: "/guide/concepts" },
+          { text: "Agent CLI", link: "/guide/cli" },
+          { text: "Terminal Chat", link: "/guide/tui" },
         ],
       },
       {
@@ -28,6 +30,7 @@ export default defineConfig({
           { text: "Network", link: "/client/network" },
           { text: "Storage", link: "/client/storage" },
           { text: "Multiple Accounts", link: "/client/multi-account" },
+          { text: "Migrating from v0.9", link: "/client/migrating-from-v0.9" },
         ],
       },
       {
@@ -37,7 +40,7 @@ export default defineConfig({
           { text: "Groups", link: "/client/groups" },
           { text: "Invites", link: "/client/invites" },
           { text: "Messages", link: "/client/messages" },
-          { text: "History", link: "/client/history" },
+          { text: "Message store", link: "/client/history" },
           { text: "Encrypted Media", link: "/client/media" },
           { text: "Group Images", link: "/client/group-images" },
           { text: "UI Frameworks", link: "/client/ui-frameworks" },
