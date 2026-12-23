@@ -1,8 +1,14 @@
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { PrivateKeyAccount } from "applesauce-accounts/accounts";
-import { defaultCryptoProvider, type CryptoProvider } from "ts-mls";
+import {
+  ciphersuites,
+  defaultCryptoProvider,
+  type CryptoProvider,
+} from "ts-mls";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { isGreaseValue } from "../../core/grease.js";
+import { getKeyPackage } from "../../core/key-package-event.js";
 import { MarmotClient } from "../marmot-client.js";
 import { memoryDatabase } from "../../__tests__/helpers/database.js";
 import { MockNetwork } from "../../__tests__/helpers/mock-network.js";
@@ -42,5 +48,10 @@ describe("key package creation with an injected crypto provider", () => {
       bytesToHex(created.keyPackageRef),
     ]);
     expect(injected.getCiphersuiteImpl).toHaveBeenCalled();
+    // A default provider that fails only shortens the advertised list.
+    const { capabilities } = getKeyPackage(network.events[0]).leafNode;
+    expect(
+      capabilities.ciphersuites.filter((id) => !isGreaseValue(id)),
+    ).toEqual(Object.values(ciphersuites));
   });
 });
